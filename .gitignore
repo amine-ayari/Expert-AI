@@ -1,0 +1,21 @@
+# Éditeurs et système
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Secrets et environnements locaux
+.env
+.env.*
+*.pem
+*.key
+
+# Agents de code (fichiers locaux)
+.claude/
+CLAUDE.md
+CLAUDE.local.md
+
+# Données réelles : ne jamais versionner
+data/
+datasets/
