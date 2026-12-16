@@ -33,15 +33,15 @@ Chaque ticket est terminé quand ses critères sont vérifiés, que les tests pa
 
 - [ ] **P0-01 Installer les outils (S).** Docker Desktop, Node 22 LTS (Node 18 actuel trop ancien pour Angular), GitHub CLI `gh`, Java 21 (ou garder 17), Flutter déjà présent.
   *Fini quand :* `docker`, `node -v` (22.x), `gh auth status`, `flutter doctor` répondent sans erreur.
-- [ ] **P0-02 Structurer le dépôt en monorepo (S).** Un seul dépôt `Expert-AI` avec `BackExpert/`, `FrontAngular/`, `Frontmobile/`, `ai-service/`, `infra/`, `docs/`. Chaque dossier reste un projet indépendant ouvert dans VS Code.
+- [x] **P0-02 Structurer le dépôt en monorepo (S).** Un seul dépôt `Expert-AI` avec `BackExpert/`, `FrontAngular/`, `Frontmobile/`, `ai-service/`, `infra/`, `docs/`. Chaque dossier reste un projet indépendant ouvert dans VS Code.
   *Fini quand :* le dépôt local est relié à GitHub et poussé sur `dev`.
 - [ ] **P0-03 Règles de branches (S).** `feature/<ticket>` → PR vers `dev` → `test` (recette) → `main` (production). `main` et `test` protégées : PR obligatoire, CI verte obligatoire.
   *Fini quand :* un push direct sur `main` est refusé.
 - [ ] **P0-04 Conventions (S).** Messages de commit (`feat:`, `fix:`…), modèle de PR, `.editorconfig`, `.gitignore` par projet, `README` de démarrage, fichier de règles du projet pour l'agent de code.
-- [ ] **P0-05 Renommer le package backend (S).** `com.example.backexpert` → package définitif (proposition : `tn.aiautoexpert`), `groupId` et nom d'application.
+- [x] **P0-05 Renommer le package backend (S).** `com.example.backexpert` → package définitif (proposition : `tn.aiautoexpert`), `groupId` et nom d'application.
 - [ ] **P0-06 Environnement local Docker Compose (M).** PostgreSQL 18, Keycloak, SeaweedFS, Mailpit (faux serveur mail) dans `infra/docker-compose.yml`, avec données fictives.
   *Fini quand :* `docker compose up` démarre tout et le backend s'y connecte.
-- [ ] **P0-07 CI GitHub Actions (M).** Un workflow par projet, lancé seulement si ses fichiers changent : compilation, tests, analyse de code (Checkstyle/SpotBugs pour Java, ESLint pour Angular, `flutter analyze` pour mobile, Ruff/pytest pour l'IA).
+- [ ] **P0-07 CI GitHub Actions (M).** *Backend fait ; Angular, mobile et IA à ajouter avec leurs projets.* Un workflow par projet, lancé seulement si ses fichiers changent : compilation, tests, analyse de code (Checkstyle/SpotBugs pour Java, ESLint pour Angular, `flutter analyze` pour mobile, Ruff/pytest pour l'IA).
 - [ ] **P0-08 Sécurité automatique (S).** Dependabot (mises à jour des dépendances), CodeQL (failles dans le code), Gitleaks (secrets poussés par erreur), Trivy (images Docker).
 - [ ] **P0-09 Correction automatique (M).** Agent de correction dans GitHub Actions : quand la CI échoue ou qu'une alerte de sécurité apparaît, l'agent analyse, corrige sur une branche `autofix/...` et ouvre une PR vers `dev`. La CI repasse sur la PR. Amine fusionne. Fusion automatique seulement pour les mises à jour mineures de dépendances avec CI verte.
   *Prérequis :* clé API de l'agent dans les secrets GitHub (coût à surveiller).
@@ -50,7 +50,7 @@ Chaque ticket est terminé quand ses critères sont vérifiés, que les tests pa
 
 ## Phase 1 — Socle backend, connexion, bureaux, dossiers, fichiers
 
-- [ ] **P1-01 Dépendances backend (S).** Spring Web, Validation, Security + OAuth2 Resource Server, Flyway, PostgreSQL, Spring Modulith, springdoc-openapi, Testcontainers, client S3 (AWS SDK v2, compatible SeaweedFS).
+- [x] **P1-01 Dépendances backend (S).** Spring Web, Validation, Security + OAuth2 Resource Server, Flyway, PostgreSQL, Spring Modulith, springdoc-openapi, Testcontainers, client S3 (AWS SDK v2, compatible SeaweedFS).
 - [ ] **P1-02 Structure modulaire (M).** Modules `identity`, `offices`, `claims`, `vehicles`, `documents`, `audit` en architecture hexagonale (domain, application, infrastructure, api). Test Spring Modulith qui échoue si un module viole les règles.
 - [ ] **P1-03 Base `platform` (M).** Tables `offices`, `users`, `office_memberships`, `tenant_databases`, `subscriptions`, référentiels. Migrations Flyway dans `db/migration/platform`.
 - [ ] **P1-04 Une base par bureau (L).** Création d'un bureau = rôle PostgreSQL + base + migrations Flyway + ligne dans `tenant_databases`. `AbstractRoutingDataSource` qui choisit la base du bureau vérifié. Migrations appliquées à toutes les bases avec rapport d'échec.
