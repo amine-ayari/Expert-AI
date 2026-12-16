@@ -1,3 +1,43 @@
 spring:
   application:
-    name: BackExpert
+    name: backexpert
+
+  # Base "platform" (bureaux, comptes, abonnements). Les bases des bureaux arrivent avec P1-04.
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/platform}
+    username: ${DB_USER:app_user}
+    password: ${DB_PASSWORD:}
+
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate   # le schéma vient uniquement de Flyway
+
+  flyway:
+    locations: classpath:db/migration/platform
+
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${KEYCLOAK_ISSUER_URI:http://localhost:8180/realms/aiautoexpert}
+
+  modulith:
+    events:
+      jdbc:
+        schema-initialization:
+          enabled: false   # table des événements créée par Flyway
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
