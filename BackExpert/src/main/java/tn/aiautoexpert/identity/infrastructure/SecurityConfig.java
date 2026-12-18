@@ -1,4 +1,4 @@
-package tn.aiautoexpert.identity;
+package tn.aiautoexpert.identity.infrastructure;
 
 import java.util.Collection;
 import java.util.List;
