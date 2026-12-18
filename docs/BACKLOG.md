@@ -51,7 +51,7 @@ Chaque ticket est terminé quand ses critères sont vérifiés, que les tests pa
 ## Phase 1 — Socle backend, connexion, bureaux, dossiers, fichiers
 
 - [x] **P1-01 Dépendances backend (S).** Spring Web, Validation, Security + OAuth2 Resource Server, Flyway, PostgreSQL, Spring Modulith, springdoc-openapi, Testcontainers, client S3 (AWS SDK v2, compatible SeaweedFS).
-- [ ] **P1-02 Structure modulaire (M).** Modules `identity`, `offices`, `claims`, `vehicles`, `documents`, `audit` en architecture hexagonale (domain, application, infrastructure, api). Test Spring Modulith qui échoue si un module viole les règles.
+- [x] **P1-02 Structure modulaire (M).** Modules `identity`, `offices`, `claims`, `vehicles`, `documents`, `audit` en architecture hexagonale (domain, application, infrastructure, api). Test Spring Modulith qui échoue si un module viole les règles.
 - [ ] **P1-03 Base `platform` (M).** Tables `offices`, `users`, `office_memberships`, `tenant_databases`, `subscriptions`, référentiels. Migrations Flyway dans `db/migration/platform`.
 - [ ] **P1-04 Une base par bureau (L).** Création d'un bureau = rôle PostgreSQL + base + migrations Flyway + ligne dans `tenant_databases`. `AbstractRoutingDataSource` qui choisit la base du bureau vérifié. Migrations appliquées à toutes les bases avec rapport d'échec.
   *Fini quand :* un test Testcontainers prouve que le bureau A ne peut ni lire ni se connecter à la base du bureau B, et qu'une requête sans bureau est refusée.
