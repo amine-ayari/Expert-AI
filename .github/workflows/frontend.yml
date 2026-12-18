@@ -1,0 +1,46 @@
+name: Frontend
+
+on:
+  push:
+    branches: [dev, test, main]
+    paths: ["FrontAngular/**", ".github/workflows/frontend.yml"]
+  pull_request:
+    paths: ["FrontAngular/**", ".github/workflows/frontend.yml"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: frontend-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: FrontAngular
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: FrontAngular/package-lock.json
+
+      - name: Dépendances
+        run: npm ci
+
+      - name: Formatage
+        run: npm run format:check
+
+      - name: Analyse
+        run: npm run lint
+
+      - name: Tests
+        run: npm test -- --watch=false
+
+      - name: Compilation
+        run: npm run build

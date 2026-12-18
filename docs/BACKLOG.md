@@ -63,7 +63,7 @@ Chaque ticket est terminé quand ses critères sont vérifiés, que les tests pa
 - [ ] **P1-10 Documents et fichiers (L).** URL signée d'envoi vers SeaweedFS, confirmation, contrôle du type réel, SHA-256, antivirus ClamAV, versions, URL signée de lecture courte, bucket par bureau.
 - [ ] **P1-11 Audit (M).** Journal en insertion seule, chaînage par empreinte, événements des autres modules.
 - [ ] **P1-12 Erreurs et contrat d'API (S).** Format RFC 9457, OpenAPI publié, génération du client TypeScript pour Angular.
-- [ ] **P1-13 Front Angular : socle (L).** Projet Angular dans `FrontAngular/`, connexion Keycloak, choix du bureau, mise en page, garde de routes par rôle, client API généré.
+- [ ] **P1-13 Front Angular : socle (L).** Projet Angular dans `FrontAngular/`, connexion Keycloak, choix du bureau, mise en page, garde de routes par rôle, client API généré. *Fait : projet Angular 22 en PWA, architecture par fonctionnalité, choix du bureau, mise en page, gardes de routes par rôle, CI. Reste : connexion Keycloak (avec P1-05), client API généré (avec P1-12).*
 - [ ] **P1-14 Front Angular : dossiers (L).** Liste, fiche dossier, création, véhicules, dépôt de documents par glisser-déposer, historique des statuts.
 
 ## Phase D — Données d'entraînement (en parallèle, sur le poste d'Amine)
