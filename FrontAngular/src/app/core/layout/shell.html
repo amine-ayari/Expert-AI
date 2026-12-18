@@ -1,0 +1,21 @@
+<header class="topbar">
+  <span class="brand">AI AutoExpert</span>
+  <span class="office" data-testid="current-office">{{ officeContext.current()?.name }}</span>
+  @if (canSwitchOffice()) {
+    <button type="button" class="link" (click)="switchOffice()">Changer de bureau</button>
+  }
+  <span class="spacer"></span>
+  <span class="user">{{ user()?.displayName }} · {{ roleLabels() }}</span>
+  <button type="button" class="secondary" (click)="signOut()">Se déconnecter</button>
+</header>
+
+<nav class="sidebar" aria-label="Menu principal">
+  <a routerLink="/dossiers" routerLinkActive="active">Dossiers</a>
+  @if (canAdminister()) {
+    <a routerLink="/administration" routerLinkActive="active">Administration</a>
+  }
+</nav>
+
+<main class="content">
+  <router-outlet />
+</main>

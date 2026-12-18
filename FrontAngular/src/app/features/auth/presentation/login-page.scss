@@ -1,0 +1,21 @@
+.login {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: min(24rem, 90vw);
+}
+
+h1 {
+  margin: 0;
+  color: var(--color-primary);
+}
+
+button {
+  margin-top: 1rem;
+}

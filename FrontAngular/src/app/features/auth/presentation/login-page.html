@@ -1,0 +1,21 @@
+<main class="login">
+  <form class="card" [formGroup]="form" (ngSubmit)="signIn()">
+    <h1>AI AutoExpert</h1>
+    <p class="hint">Connexion provisoire, en attendant Keycloak.</p>
+
+    <label for="displayName">Nom</label>
+    <input id="displayName" formControlName="displayName" autocomplete="name" />
+    @if (form.controls.displayName.touched && form.controls.displayName.invalid) {
+      <p class="error" role="alert">Le nom est obligatoire.</p>
+    }
+
+    <label for="role">Rôle</label>
+    <select id="role" formControlName="role">
+      @for (role of roles; track role[0]) {
+        <option [value]="role[0]">{{ role[1] }}</option>
+      }
+    </select>
+
+    <button type="submit">Se connecter</button>
+  </form>
+</main>
