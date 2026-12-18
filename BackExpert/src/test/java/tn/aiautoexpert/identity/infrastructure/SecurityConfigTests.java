@@ -1,4 +1,4 @@
-package tn.aiautoexpert.identity;
+package tn.aiautoexpert.identity.infrastructure;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
