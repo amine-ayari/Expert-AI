@@ -111,7 +111,7 @@ Les données restent sur la machine d'Amine. Les scripts tournent sur place ; on
 
 ## Phase 5 — Application mobile terrain
 
-- [ ] **P5-01 Socle Flutter (M).** Projet dans `Frontmobile/`, architecture par fonctionnalité, Riverpod, connexion Keycloak PKCE, client API généré.
+- [ ] **P5-01 Socle Flutter (M).** Projet dans `Frontmobile/`, architecture par fonctionnalité, Riverpod, connexion Keycloak PKCE, client API généré. *Fait : projet, architecture, Riverpod, go_router, thème, CI. Reste : Keycloak PKCE (avec P1-05), client API (avec P1-12).*
 - [ ] **P5-02 Enregistrement de l'appareil (M).** Paire de clés dans le Keystore / Secure Enclave, approbation par le responsable, révocation.
 - [ ] **P5-03 Base locale chiffrée (M).** Drift + SQLCipher, brouillons enregistrés à chaque champ.
 - [ ] **P5-04 Protocole photo guidé (L).** Plaque, carte grise, constat, vues générales, point de choc, détails ; compression sans perte des détails utiles.
